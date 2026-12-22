@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solmara | Energía Solar en Tampico, Tamaulipas</title>
+  <style>
+    :root {
+      --cream: #F7F3EC;
+      --cream-card: #FFFDF9;
+      --brown: #4A3728;
+      --brown-suave: #6E5644;
+      --brown-borde: rgba(74, 55, 40, 0.14);
+      --baby-blue: #A9CBE0;
+      --baby-blue-suave: rgba(169, 203, 224, 0.25);
+      --sombra: 0 12px 32px rgba(74, 55, 40, 0.08);
+      --sombra-hover: 0 18px 38px rgba(74, 55, 40, 0.13);
+      --radio: 14px;
+      --header-h: 72px;
+      --serif: Georgia, "Times New Roman", Times, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--cream);
+      color: var(--brown);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.bloqueado {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background-color: var(--brown);
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      border: 1.5px solid var(--brown);
+      border-radius: 999px;
+      padding: 0.85rem 1.85rem;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background-color: #3b2b1f;
+      border-color: var(--baby-blue);
+      box-shadow: 0 8px 20px rgba(74, 55, 40, 0.16), 0 0 0 3px var(--baby-blue-suave);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-secundario {
+      background-color: transparent;
+      color: var(--brown);
+      border: 1.5px solid var(--brown-borde);
+    }
+
+    .btn-secundario:hover {
+      background-color: var(--baby-blue-suave);
+      color: var(--brown);
+      border-color: var(--baby-blue);
+      box-shadow: none;
+    }
+
+    /* PORTADA (Pantalla completa con animación de scroll + desvanecimiento) */
+    .portada {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.75rem;
+      transform: translateY(0);
+      opacity: 1;
+      transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.85s ease;
+      overflow: hidden;
+    }
+
+    .portada.oculta {
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .portada-contenido {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1060px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    .portada-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin: 0 auto 0.65rem;
+    }
+
+    .portada-logo svg {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .portada-nombre {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 6.5vw, 3.85rem);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--brown);
+    }
+
+    .linea-acento {
+      width: 48px;
+      height: 2px;
+      background-color: var(--baby-blue);
+      margin: 0.9rem auto 1.1rem;
+      border-radius: 2px;
+    }
+
+    .portada-frase {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: var(--brown-suave);
+      max-width: 44ch;
+      margin: 0 auto 1.9rem;
+      line-height: 1.7;
+    }
+
+    .portada-imagen-wrap {
+      border-radius: var(--radio);
+      overflow: hidden;
+      border: 1px solid var(--brown-borde);
+      box-shadow: var(--sombra);
+      background-color: var(--cream-card);
+      aspect-ratio: 16 / 10;
+      max-height: 40vh;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .portada-imagen-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ENCABEZADO FIJO */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background-color: rgba(247, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--brown-borde);
+      color: var(--brown);
+      z-index: 1000;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.28rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown);
+    }
+
+    .brand svg {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid var(--brown-borde);
+      border-radius: 10px;
+      color: var(--brown);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 1.75px;
+      background-color: var(--brown);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle.abierto span:nth-child(1) {
+      transform: translateY(6.75px) rotate(45deg);
+    }
+
+    .menu-toggle.abierto span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.abierto span:nth-child(3) {
+      transform: translateY(-6.75px) rotate(-45deg);
+    }
+
+    .nav {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      background-color: var(--cream-card);
+      border-bottom: 1px solid var(--brown-borde);
+      display: flex;
+      flex-direction: column;
+      padding: 0.9rem 1.25rem 1.4rem;
+      gap: 0.25rem;
+      transform: translateY(-120%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+      box-shadow: var(--sombra);
+    }
+
+    .nav.abierto {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav-btn {
+      position: relative;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--brown-suave);
+      font-size: 0.98rem;
+      font-weight: 500;
+      padding: 0.72rem 0.95rem;
+      border-radius: 10px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--brown);
+      background-color: var(--baby-blue-suave);
+    }
+
+    .nav-btn.activo {
+      color: var(--brown);
+      font-weight: 600;
+      background-color: var(--baby-blue-suave);
+    }
+
+    /* CONTENEDOR PRINCIPAL Y VISTAS */
+    main {
+      flex: 1;
+      padding-top: var(--header-h);
+      width: 100%;
+    }
+
+    .vista {
+      display: none;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 2.75rem 1.25rem 4.5rem;
+    }
+
+    .vista.activa {
+      display: block;
+    }
+
+    .vista.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .seccion-encabezado {
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+    }
+
+    .etiqueta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--brown-suave);
+      margin-bottom: 0.8rem;
+    }
+
+    .etiqueta::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--baby-blue);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.95rem, 4.8vw, 2.85rem);
+      line-height: 1.18;
+      margin-bottom: 0.9rem;
+      color: var(--brown);
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.45rem, 3.4vw, 1.95rem);
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+      color: var(--brown);
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.22rem;
+      line-height: 1.3;
+      margin-bottom: 0.45rem;
+      color: var(--brown);
+    }
+
+    .subtitulo {
+      font-size: 1.05rem;
+      color: var(--brown-suave);
+      line-height: 1.72;
+    }
+
+    /* BLOQUES HERO */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .media-frame {
+      border-radius: var(--radio);
+      overflow: hidden;
+      border: 1px solid var(--brown-borde);
+      box-shadow: var(--sombra);
+      background-color: var(--cream-card);
+      aspect-ratio: 16 / 10;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* GRIDS Y TARJETAS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--cream-card);
+      border: 1px solid var(--brown-borde);
+      border-radius: var(--radio);
+      padding: 1.7rem;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .card p {
+      color: var(--brown-suave);
+      font-size: 0.97rem;
+    }
+
+    .card-foto {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .card-foto .card-img {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--cream);
+    }
+
+    .card-foto .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .card-foto:hover .card-img img {
+      transform: scale(1.04);
+    }
+
+    .card-body {
+      padding: 1.4rem 1.45rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .card-body .btn {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    /* Tarjetas de proyecto clickeables */
+    .proyecto-card {
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .proyecto-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra-hover);
+      border-color: var(--baby-blue);
+    }
+
+    .proyecto-card:focus-visible {
+      outline: 2px solid var(--baby-blue);
+      outline-offset: 3px;
+    }
+
+    .proyecto-ver {
+      margin-top: auto;
+      padding-top: 0.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brown);
+      border-bottom: 1.5px solid var(--baby-blue);
+      align-self: flex-start;
+      padding-bottom: 0.1rem;
+    }
+
+    .paso-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--baby-blue);
+      background-color: var(--baby-blue-suave);
+      color: var(--brown);
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .tipo-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background-color: var(--baby-blue-suave);
+      color: var(--brown);
+      border: 1px solid rgba(169, 203, 224, 0.65);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .bloque-separado {
+      margin-top: 3.5rem;
+    }
+
+    .cta-banda {
+      margin-top: 3.5rem;
+      background-color: var(--brown);
+      color: var(--cream);
+      border-radius: var(--radio);
+      padding: 2.35rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      align-items: flex-start;
+      border-left: 4px solid var(--baby-blue);
+    }
+
+    .cta-banda h2 {
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .cta-banda p {
+      color: rgba(247, 243, 236, 0.85);
+    }
+
+    .cta-banda .btn {
+      background-color: var(--cream);
+      color: var(--brown);
+      border-color: var(--cream);
+    }
+
+    .cta-banda .btn:hover {
+      background-color: var(--cream-card);
+      border-color: var(--baby-blue);
+      box-shadow: 0 0 0 3px rgba(169, 203, 224, 0.35);
+    }
+
+    /* MODAL DE PROYECTO */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background-color: rgba(74, 55, 40, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-overlay.abierto {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--cream-card);
+      border: 1px solid var(--brown-borde);
+      border-radius: var(--radio);
+      box-shadow: 0 24px 60px rgba(74, 55, 40, 0.25);
+      transform: translateY(18px) scale(0.98);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.abierto .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-cerrar {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 253, 249, 0.94);
+      color: var(--brown);
+      border: 1px solid var(--brown-borde);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .modal-cerrar:hover {
+      background-color: var(--cream);
+      border-color: var(--baby-blue);
+    }
+
+    .modal-img {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--cream);
+    }
+
+    .modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 1.75rem 1.5rem 2rem;
+    }
+
+    .modal-body h2 {
+      margin-top: 0.7rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-body p {
+      color: var(--brown-suave);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-datos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      padding: 1.1rem;
+      background-color: var(--cream);
+      border: 1px solid var(--brown-borde);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-dato-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brown-suave);
+      display: block;
+    }
+
+    .modal-dato-valor {
+      font-weight: 600;
+      color: var(--brown);
+      font-size: 0.96rem;
+    }
+
+    /* BLOG ARTÍCULO COMPLETO */
+    .articulo-detalle {
+      display: none;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .articulo-detalle.abierto {
+      display: block;
+    }
+
+    .articulo-contenido {
+      background-color: var(--cream-card);
+      border: 1px solid var(--brown-borde);
+      border-radius: var(--radio);
+      padding: 1.75rem;
+      box-shadow: var(--sombra);
+      margin-top: 1.25rem;
+    }
+
+    .articulo-contenido p {
+      margin-bottom: 1.1rem;
+      color: var(--brown-suave);
+    }
+
+    .articulo-contenido h3 {
+      margin: 1.5rem 0 0.6rem;
+    }
+
+    .articulo-contenido ul {
+      padding-left: 1.25rem;
+      margin-bottom: 1.1rem;
+      color: var(--brown-suave);
+    }
+
+    .articulo-contenido li {
+      margin-bottom: 0.45rem;
+    }
+
+    .articulo-meta {
+      font-size: 0.88rem;
+      color: var(--brown-suave);
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+
+    /* CONTACTO */
+    .dato-contacto {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .icono-circulo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--baby-blue-suave);
+      border: 1px solid rgba(169, 203, 224, 0.7);
+      color: var(--brown);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* FORMULARIO COTIZA */
+    .form-card {
+      background-color: var(--cream-card);
+      border: 1px solid var(--brown-borde);
+      border-radius: var(--radio);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--sombra);
+      max-width: 660px;
+    }
+
+    .campo {
+      margin-bottom: 1.35rem;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 0.45rem;
+      color: var(--brown);
+    }
+
+    .campo input,
+    .campo textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--brown);
+      background-color: var(--cream);
+      border: 1.5px solid var(--brown-borde);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .campo input:focus,
+    .campo textarea:focus {
+      outline: none;
+      border-color: var(--baby-blue);
+      background-color: var(--cream-card);
+      box-shadow: 0 0 0 3px var(--baby-blue-suave);
+    }
+
+    .campo textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .aviso-form {
+      display: none;
+      background-color: var(--baby-blue-suave);
+      border-left: 3px solid var(--brown);
+      color: var(--brown);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .aviso-form.visible {
+      display: block;
+    }
+
+    /* PIE DE PÁGINA */
+    .footer {
+      background-color: var(--brown);
+      color: var(--cream);
+      padding: 2rem 1.25rem;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: center;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .footer-link {
+      background: transparent;
+      border: none;
+      color: var(--cream);
+      font-weight: 500;
+      border-bottom: 1px solid var(--baby-blue);
+      font-size: 0.92rem;
+      padding: 0.1rem 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-link:hover {
+      opacity: 0.82;
+    }
+
+    /* AVISO DE COOKIES (Solo visible después de entrar) */
+    .cookies-banner {
+      position: fixed;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1100;
+      max-width: 500px;
+      background-color: var(--cream-card);
+      color: var(--brown);
+      border: 1px solid var(--brown-borde);
+      border-left: 4px solid var(--baby-blue);
+      border-radius: var(--radio);
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 14px 36px rgba(74, 55, 40, 0.18);
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .cookies-banner.visible {
+      display: flex;
+    }
+
+    .cookies-banner .footer-link {
+      color: var(--brown);
+    }
+
+    .cookies-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .cookies-acciones .btn {
+      padding: 0.55rem 1.25rem;
+      font-size: 0.88rem;
+    }
+
+    /* BOTÓN FLOTANTE DE WHATSAPP */
+    .wa-float {
+      position: fixed;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      z-index: 950;
+      background-color: var(--brown);
+      color: var(--cream);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px solid var(--baby-blue);
+      box-shadow: 0 10px 26px rgba(74, 55, 40, 0.24);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wa-float.visible {
+      display: inline-flex;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(74, 55, 40, 0.3), 0 0 0 4px var(--baby-blue-suave);
+    }
+
+    /* ESCRITORIO */
+    @media (min-width: 768px) {
+      .portada-contenido {
+        grid-template-columns: 1.05fr 1fr;
+        text-align: left;
+      }
+
+      .portada-logo {
+        margin: 0 0 0.65rem;
+      }
+
+      .linea-acento {
+        margin: 0.9rem 0 1.25rem;
+      }
+
+      .portada-frase {
+        margin: 0 0 2rem;
+      }
+
+      .portada-imagen-wrap {
+        max-height: 60vh;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav {
+        position: static;
+        flex-direction: row;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        padding: 0;
+        background: transparent;
+        border-bottom: none;
+        box-shadow: none;
+        gap: 0.25rem;
+      }
+
+      .nav-btn {
+        font-size: 0.92rem;
+        padding: 0.45rem 0.8rem;
+        border-radius: 0;
+        border-bottom: 2px solid transparent;
+      }
+
+      .nav-btn:hover {
+        background-color: transparent;
+        color: var(--brown);
+        border-bottom-color: rgba(169, 203, 224, 0.55);
+      }
+
+      .nav-btn.activo {
+        background-color: transparent;
+        color: var(--brown);
+        border-bottom-color: var(--baby-blue);
+      }
+
+      .split {
+        grid-template-columns: 1.05fr 1fr;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .cta-banda {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2.6rem 2.75rem;
+      }
+
+      .modal-datos {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .modal-body {
+        padding: 2rem 2.15rem 2.25rem;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .form-card {
+        padding: 2.35rem;
+      }
+
+      .articulo-contenido {
+        padding: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bloqueado">
+
+  <!-- PORTADA -->
+  <section id="portada" class="portada" aria-label="Bienvenida a Solmara">
+    <div class="portada-contenido">
+      <div>
+        <div class="portada-logo">
+          <!-- Logo SVG minimalista: horizonte, medio sol baby blue y retícula fina en brown -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 30a12 12 0 0 1 24 0" fill="#A9CBE0" fill-opacity="0.35" stroke="#A9CBE0" stroke-width="2" stroke-linecap="round"/>
+            <line x1="8" y1="30" x2="56" y2="30" stroke="#4A3728" stroke-width="1.8" stroke-linecap="round"/>
+            <polygon points="15,36 49,36 55,54 9,54" stroke="#4A3728" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="26" y1="36" x2="24" y2="54" stroke="#4A3728" stroke-width="1.4"/>
+            <line x1="38" y1="36" x2="40" y2="54" stroke="#4A3728" stroke-width="1.4"/>
+            <line x1="12" y1="45" x2="52" y2="45" stroke="#4A3728" stroke-width="1.4"/>
+          </svg>
+          <span class="portada-nombre">Solmara</span>
+        </div>
+        <div class="linea-acento" aria-hidden="true"></div>
+        <p class="portada-frase">Ingeniería solar serena y duradera para hogares, comercios e industria en Tampico y el sur de Tamaulipas.</p>
+        <button id="btn-entrar" class="btn" type="button">
+          Entrar
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+      <div class="portada-imagen-wrap">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80" alt="Paneles solares bajo el cielo soleado" data-fallback="Solmara - Energía Solar">
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVEGACIÓN FIJA -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#que-hacemos" class="brand" data-ir="que-hacemos" aria-label="Solmara inicio">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20 30a12 12 0 0 1 24 0" fill="#A9CBE0" fill-opacity="0.35" stroke="#A9CBE0" stroke-width="2" stroke-linecap="round"/>
+          <line x1="8" y1="30" x2="56" y2="30" stroke="#4A3728" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="15,36 49,36 55,54 9,54" stroke="#4A3728" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="26" y1="36" x2="24" y2="54" stroke="#4A3728" stroke-width="1.4"/>
+          <line x1="38" y1="36" x2="40" y2="54" stroke="#4A3728" stroke-width="1.4"/>
+          <line x1="12" y1="45" x2="52" y2="45" stroke="#4A3728" stroke-width="1.4"/>
+        </svg>
+        <span>Solmara</span>
+      </a>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="nav-principal" class="nav" aria-label="Navegación principal">
+        <button class="nav-btn activo" type="button" data-vista="que-hacemos">Qué hacemos</button>
+        <button class="nav-btn" type="button" data-vista="nuestra-marca">Nuestra marca</button>
+        <button class="nav-btn" type="button" data-vista="proyectos">Proyectos</button>
+        <button class="nav-btn" type="button" data-vista="blog">Blog</button>
+        <button class="nav-btn" type="button" data-vista="contactanos">Contáctanos</button>
+        <button class="nav-btn" type="button" data-vista="cotiza">Cotiza</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main>
+
+    <!-- 1. QUÉ HACEMOS -->
+    <section id="vista-que-hacemos" class="vista activa">
+      <div class="split">
+        <div>
+          <span class="etiqueta">Qué hacemos</span>
+          <h1>Energía solar clara y a la medida en Tampico</h1>
+          <p class="subtitulo">Diseñamos, instalamos y tramitamos sistemas fotovoltaicos interconectados a CFE para hogares, comercios y naves industriales en Tampico, Ciudad Madero y Altamira.</p>
+          <div style="margin-top: 1.6rem;">
+            <button type="button" class="btn" data-ir="cotiza">Solicitar cotización</button>
+          </div>
+        </div>
+        <div class="media-frame">
+          <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80" alt="Instalación de paneles solares en azotea" data-fallback="Instalación Solar Residencial">
+        </div>
+      </div>
+
+      <h2>Nuestros servicios</h2>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tipo-badge">Residencial</span>
+          <h3>Casa</h3>
+          <p>Ideal para familias que desean mantener sus climas encendidos en verano sin sobresaltos en el recibo bimestral. Calculamos tu consumo real y cuidamos la estética de tu azotea.</p>
+        </article>
+        <article class="card">
+          <span class="tipo-badge">Comercial</span>
+          <h3>Negocio</h3>
+          <p>Pensado para restaurantes, oficinas, clínicas y locales en Tampico que operan en tarifas de alto consumo. Convierte un gasto fijo en una inversión con retorno predecible.</p>
+        </article>
+        <article class="card">
+          <span class="tipo-badge">Industrial</span>
+          <h3>Industria</h3>
+          <p>Sistemas de mediana y gran capacidad para bodegas, talleres y plantas en el corredor industrial de Altamira. Incluye ingeniería estructural y gestión técnica completa.</p>
+        </article>
+      </div>
+
+      <div class="bloque-separado">
+        <h2>Nuestro proceso en 4 pasos</h2>
+        <div class="grid-4">
+          <div class="card">
+            <span class="paso-num">1</span>
+            <h3>Revisión de consumo</h3>
+            <p>Analizamos tu recibo de CFE y el espacio disponible en tu azotea o terreno sin costo.</p>
+          </div>
+          <div class="card">
+            <span class="paso-num">2</span>
+            <h3>Propuesta clara</h3>
+            <p>Te entregamos el número exacto de paneles, ahorro estimado y tiempos de instalación.</p>
+          </div>
+          <div class="card">
+            <span class="paso-num">3</span>
+            <h3>Instalación segura</h3>
+            <p>Nuestro equipo coloca estructuras resistentes al viento costero y realiza el cableado bajo norma.</p>
+          </div>
+          <div class="card">
+            <span class="paso-num">4</span>
+            <h3>Trámite y monitoreo</h3>
+            <p>Gestionamos el cambio a medidor bidireccional y activamos el monitoreo desde tu celular.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banda">
+        <div>
+          <h2>¿Quieres saber cuántos paneles necesitas?</h2>
+          <p>Compártenos tu nombre y qué buscas y te atendemos por WhatsApp.</p>
+        </div>
+        <button type="button" class="btn" data-ir="cotiza">Ir a Cotiza</button>
+      </div>
+    </section>
+
+    <!-- 2. NUESTRA MARCA -->
+    <section id="vista-nuestra-marca" class="vista">
+      <div class="split">
+        <div>
+          <span class="etiqueta">Nuestra marca</span>
+          <h1>Nacimos frente al sol del Golfo de México</h1>
+          <p class="subtitulo">Solmara es una firma tampiqueña dedicada a ofrecer ingeniería solar sobria, transparente y diseñada especialmente para resistir el clima costero del sur de Tamaulipas.</p>
+        </div>
+        <div class="media-frame">
+          <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=80" alt="Arreglo de paneles solares al atardecer" data-fallback="Historia de Solmara">
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Historia</h3>
+          <p>Empezamos en Tampico con una idea sencilla: el mismo sol que dispara el uso de aire acondicionado es la mejor fuente de ahorro. Desde entonces acompañamos a familias y negocios con instalaciones confiables.</p>
+        </article>
+        <article class="card">
+          <h3>Misión</h3>
+          <p>Hacer que la transición a la energía solar sea transparente, accesible y duradera, explicando cada paso en español claro y sin letras chiquitas.</p>
+        </article>
+        <article class="card">
+          <h3>Valores</h3>
+          <p><strong>Claridad</strong> en cada presupuesto, <strong>seguridad</strong> en cada instalación, <strong>cercanía</strong> en la atención local y <strong>compromiso</strong> con el cuidado del entorno.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. PROYECTOS -->
+    <section id="vista-proyectos" class="vista">
+      <div class="seccion-encabezado">
+        <span class="etiqueta">Proyectos</span>
+        <h1>Instalaciones realizadas</h1>
+        <p class="subtitulo">Selecciona cualquier proyecto para consultar su descripción detallada, datos técnicos y cotizar una solución similar por WhatsApp.</p>
+      </div>
+
+      <div class="grid-3">
+        <button type="button" class="card card-foto proyecto-card" data-proyecto="casa-lomas">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=800&q=80" alt="Paneles solares en casa residencial" data-fallback="Casa Lomas del Chairel">
+          </div>
+          <div class="card-body">
+            <span class="tipo-badge">Casa</span>
+            <h3>Casa Lomas del Chairel</h3>
+            <span class="proyecto-ver">Ver detalles →</span>
+          </div>
+        </button>
+
+        <button type="button" class="card card-foto proyecto-card" data-proyecto="panaderia-faro">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1566093097221-ac2335b09e70?auto=format&fit=crop&w=800&q=80" alt="Techo comercial con paneles solares" data-fallback="Panadería El Faro">
+          </div>
+          <div class="card-body">
+            <span class="tipo-badge">Negocio</span>
+            <h3>Panadería El Faro</h3>
+            <span class="proyecto-ver">Ver detalles →</span>
+          </div>
+        </button>
+
+        <button type="button" class="card card-foto proyecto-card" data-proyecto="bodega-puerto">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80" alt="Proyecto solar industrial de gran escala" data-fallback="Bodega Puerto Industrial">
+          </div>
+          <div class="card-body">
+            <span class="tipo-badge">Industria</span>
+            <h3>Bodega Puerto Industrial</h3>
+            <span class="proyecto-ver">Ver detalles →</span>
+          </div>
+        </button>
+
+        <button type="button" class="card card-foto proyecto-card" data-proyecto="residencia-miramar">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80" alt="Vivienda moderna con paneles solares" data-fallback="Residencia Miramar">
+          </div>
+          <div class="card-body">
+            <span class="tipo-badge">Casa</span>
+            <h3>Residencia Miramar</h3>
+            <span class="proyecto-ver">Ver detalles →</span>
+          </div>
+        </button>
+
+        <button type="button" class="card card-foto proyecto-card" data-proyecto="clinica-san-luis">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1509390144018-eeaf65052242?auto=format&fit=crop&w=800&q=80" alt="Sistema solar en clínica comercial" data-fallback="Clínica San Luis">
+          </div>
+          <div class="card-body">
+            <span class="tipo-badge">Negocio</span>
+            <h3>Clínica San Luis</h3>
+            <span class="proyecto-ver">Ver detalles →</span>
+          </div>
+        </button>
+
+        <button type="button" class="card card-foto proyecto-card" data-proyecto="taller-hidraulico">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=800&q=80" alt="Paneles solares en nave industrial" data-fallback="Taller Hidráulico del Golfo">
+          </div>
+          <div class="card-body">
+            <span class="tipo-badge">Industria</span>
+            <h3>Taller Hidráulico del Golfo</h3>
+            <span class="proyecto-ver">Ver detalles →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. BLOG -->
+    <section id="vista-blog" class="vista">
+      <div id="blog-lista">
+        <div class="seccion-encabezado">
+          <span class="etiqueta">Blog</span>
+          <h1>Guías prácticas sobre energía solar</h1>
+          <p class="subtitulo">Artículos breves para entender cómo funcionan los paneles solares en el clima de Tampico.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-foto">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" alt="Paneles solares captando luz del sol" data-fallback="Cuántos paneles necesito">
+            </div>
+            <div class="card-body">
+              <span class="tipo-badge">Guía básica</span>
+              <h3>¿Cuántos paneles solares necesita una casa en Tampico?</h3>
+              <p>Aprende a estimar tu sistema a partir del consumo de tus aires acondicionados y tu recibo bimestral.</p>
+              <button type="button" class="btn" data-articulo="art-1">Leer artículo</button>
+            </div>
+          </article>
+
+          <article class="card card-foto">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=800&q=80" alt="Paneles solares bajo cielo con nubes" data-fallback="Mantenimiento costero">
+            </div>
+            <div class="card-body">
+              <span class="tipo-badge">Mantenimiento</span>
+              <h3>Cómo cuidar tus paneles en clima húmedo y costero</h3>
+              <p>Limpieza sencilla, tornillería adecuada y revisiones preventivas para conservar su rendimiento.</p>
+              <button type="button" class="btn" data-articulo="art-2">Leer artículo</button>
+            </div>
+          </article>
+
+          <article class="card card-foto">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80" alt="Instalación solar en azotea" data-fallback="Medidor bidireccional">
+            </div>
+            <div class="card-body">
+              <span class="tipo-badge">Trámites</span>
+              <h3>Qué es el medidor bidireccional y cómo funciona</h3>
+              <p>Te explicamos de forma simple cómo se registra la energía que consumes y la que produces.</p>
+              <button type="button" class="btn" data-articulo="art-3">Leer artículo</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Artículo 1 -->
+      <article id="art-1" class="articulo-detalle">
+        <button type="button" class="btn btn-secundario btn-volver-blog">← Regresar al blog</button>
+        <div class="articulo-contenido">
+          <div class="media-frame" style="margin-bottom: 1.5rem;">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80" alt="Paneles solares captando luz del sol" data-fallback="Cuántos paneles necesito">
+          </div>
+          <span class="tipo-badge">Guía básica</span>
+          <h2 style="margin-top: 0.75rem;">¿Cuántos paneles solares necesita una casa en Tampico?</h2>
+          <p class="articulo-meta">Lectura de 3 minutos · Solmara Tampico</p>
+          <p>El número de paneles no depende únicamente del tamaño de tu casa, sino de cuánta electricidad consumes a lo largo del año. En el sur de Tamaulipas, los meses más calurosos disparan el uso de minisplits y ventiladores, por lo que conviene revisar el promedio de los últimos seis bimestres.</p>
+          <h3>Qué datos conviene tener a la mano</h3>
+          <ul>
+            <li>Los kilowatt-hora (kWh) que marca tu recibo de CFE en cada bimestre.</li>
+            <li>El espacio libre en tu azotea y si existen sombras de tinacos, bardas o árboles.</li>
+            <li>Tus planes futuros, como agregar otro clima o una bomba para alberca.</li>
+          </ul>
+          <p>Con esos datos se calcula una producción anual que compense tu gasto de forma equilibrada. Así no pagas de más por paneles que no necesitas ni te quedas corto durante el verano.</p>
+        </div>
+      </article>
+
+      <!-- Artículo 2 -->
+      <article id="art-2" class="articulo-detalle">
+        <button type="button" class="btn btn-secundario btn-volver-blog">← Regresar al blog</button>
+        <div class="articulo-contenido">
+          <div class="media-frame" style="margin-bottom: 1.5rem;">
+            <img src="https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1000&q=80" alt="Paneles solares bajo cielo con nubes" data-fallback="Mantenimiento costero">
+          </div>
+          <span class="tipo-badge">Mantenimiento</span>
+          <h2 style="margin-top: 0.75rem;">Cómo cuidar tus paneles en clima húmedo y costero</h2>
+          <p class="articulo-meta">Lectura de 3 minutos · Solmara Tampico</p>
+          <p>Vivir cerca del mar ofrece una radiación solar excelente, pero también exige buenos materiales. El salitre, la humedad y el polvo acumulado pueden reducir poco a poco la eficiencia si no se da un cuidado básico.</p>
+          <h3>Recomendaciones prácticas</h3>
+          <ul>
+            <li>Lava los paneles solo con agua limpia y un paño suave temprano por la mañana o al atardecer.</li>
+            <li>Evita detergentes abrasivos o hidrolavadoras a alta presión directamente sobre los bordes.</li>
+            <li>Pide una revisión anual de tornillería de acero inoxidable, canalizaciones e inversor.</li>
+          </ul>
+          <p>Con estas rutinas sencillas, un sistema bien instalado mantiene una operación estable durante décadas incluso en zonas costeras.</p>
+        </div>
+      </article>
+
+      <!-- Artículo 3 -->
+      <article id="art-3" class="articulo-detalle">
+        <button type="button" class="btn btn-secundario btn-volver-blog">← Regresar al blog</button>
+        <div class="articulo-contenido">
+          <div class="media-frame" style="margin-bottom: 1.5rem;">
+            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80" alt="Instalación solar en azotea" data-fallback="Medidor bidireccional">
+          </div>
+          <span class="tipo-badge">Trámites</span>
+          <h2 style="margin-top: 0.75rem;">Qué es el medidor bidireccional y cómo funciona</h2>
+          <p class="articulo-meta">Lectura de 2 minutos · Solmara Tampico</p>
+          <p>Cuando instalas paneles solares interconectados a la red, no necesitas baterías para aprovechar tu energía. En su lugar, CFE reemplaza el medidor tradicional por un medidor bidireccional.</p>
+          <h3>Cómo se lleva la cuenta</h3>
+          <ul>
+            <li>Durante el día, tus paneles alimentan tus equipos y si sobra energía, se envía a la red.</li>
+            <li>Por la noche, cuando no hay sol, tomas electricidad de la red como de costumbre.</li>
+            <li>Al cierre del bimestre se compara lo que entregaste contra lo que consumiste y pagas solo la diferencia.</li>
+          </ul>
+          <p>Por eso la instalación debe cumplir con la norma técnica y acompañarse del contrato de interconexión correspondiente.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. CONTÁCTANOS -->
+    <section id="vista-contactanos" class="vista">
+      <div class="seccion-encabezado">
+        <span class="etiqueta">Contáctanos</span>
+        <h1>Estamos en Tampico, Tamaulipas</h1>
+        <p class="subtitulo">Escríbenos o llámanos para resolver tus dudas sobre paneles solares y agendar una revisión.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="dato-contacto">
+            <span class="icono-circulo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <h3>Teléfono y WhatsApp</h3>
+              <p><a href="tel:+528331808931" style="font-weight: 600; border-bottom: 1.5px solid var(--baby-blue);">833 180 8931</a></p>
+            </div>
+          </div>
+
+          <div class="dato-contacto" style="margin-top: 1.15rem;">
+            <span class="icono-circulo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <div>
+              <h3>Correo electrónico</h3>
+              <p><a href="mailto:contacto@solmara-ejemplo.mx" style="border-bottom: 1.5px solid var(--baby-blue);">contacto@solmara-ejemplo.mx</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="dato-contacto">
+            <span class="icono-circulo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <h3>Ciudad</h3>
+              <p>Tampico, Tamaulipas, México<br>(Atención también en Ciudad Madero y Altamira)</p>
+            </div>
+          </div>
+
+          <div class="dato-contacto" style="margin-top: 1.15rem;">
+            <span class="icono-circulo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <h3>Horarios de atención</h3>
+              <p>Lunes a viernes: 9:00 a 18:00 h<br>Sábados: 9:00 a 13:00 h</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banda">
+        <div>
+          <h2>¿Prefieres enviarnos un mensaje directo?</h2>
+          <p>Llena tu solicitud rápida y abre WhatsApp con todo listo.</p>
+        </div>
+        <button type="button" class="btn" data-ir="cotiza">Cotizar ahora</button>
+      </div>
+    </section>
+
+    <!-- 6. COTIZA -->
+    <section id="vista-cotiza" class="vista">
+      <div class="seccion-encabezado">
+        <span class="etiqueta">Cotiza</span>
+        <h1>Pide tu cotización por WhatsApp</h1>
+        <p class="subtitulo">Escribe tu nombre y qué necesitas. Al presionar el botón se abrirá WhatsApp al <strong>833 180 8931</strong> con el mensaje ya redactado.</p>
+      </div>
+
+      <div class="form-card">
+        <div id="aviso-form" class="aviso-form" role="alert"></div>
+        <form id="form-cotiza" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Hernández" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="necesidad">¿Qué necesitas? *</label>
+            <textarea id="necesidad" name="necesidad" placeholder="Ej. Quiero cotizar paneles solares para mi casa en Tampico, pago $3,200 al bimestre." required></textarea>
+          </div>
+          <button type="submit" class="btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.9 11.9 0 0 0 5.86 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.41zM12.07 21.85h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.68.96.98-3.59-.24-.37a9.86 9.86 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.86-9.95 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            Enviar cotización por WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 7. POLÍTICA DE COOKIES -->
+    <section id="vista-cookies" class="vista">
+      <div class="seccion-encabezado">
+        <span class="etiqueta">Privacidad</span>
+        <h1>Política de cookies</h1>
+        <p class="subtitulo">Información sobre el uso de almacenamiento básico en este sitio web.</p>
+      </div>
+
+      <div class="card" style="max-width: 820px;">
+        <h3>¿Qué son las cookies?</h3>
+        <p>Son pequeños archivos de texto que tu navegador guarda para recordar preferencias básicas, como si ya aceptaste o rechazaste el aviso de privacidad.</p>
+        <h3>¿Qué cookies usamos?</h3>
+        <p>Este sitio no utiliza cookies de rastreo ni de publicidad. Únicamente guarda en tu navegador la preferencia que eliges en el aviso de cookies para no volver a mostrarlo en cada visita.</p>
+        <h3>Cómo cambiar tu decisión</h3>
+        <p>Puedes borrar los datos de este sitio desde la configuración de tu navegador en cualquier momento. También puedes volver a la página principal con el botón de abajo.</p>
+        <div style="margin-top: 0.75rem;">
+          <button type="button" class="btn" data-ir="que-hacemos">Volver a Qué hacemos</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE DETALLE DE PROYECTO -->
+  <div id="proyecto-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-card">
+      <button id="modal-cerrar" class="modal-cerrar" type="button" aria-label="Cerrar detalle del proyecto">×</button>
+      <div class="modal-img">
+        <img id="modal-img" src="" alt="">
+      </div>
+      <div class="modal-body">
+        <span id="modal-tipo" class="tipo-badge"></span>
+        <h2 id="modal-titulo"></h2>
+        <p id="modal-descripcion"></p>
+        <div class="modal-datos">
+          <div>
+            <span class="modal-dato-label">Capacidad</span>
+            <span id="modal-capacidad" class="modal-dato-valor"></span>
+          </div>
+          <div>
+            <span class="modal-dato-label">Ubicación</span>
+            <span id="modal-ubicacion" class="modal-dato-valor"></span>
+          </div>
+          <div>
+            <span class="modal-dato-label">Ahorro estimado</span>
+            <span id="modal-ahorro" class="modal-dato-valor"></span>
+          </div>
+        </div>
+        <a id="modal-wa" class="btn" href="#" target="_blank" rel="noopener noreferrer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.9 11.9 0 0 0 5.86 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.41zM12.07 21.85h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.68.96.98-3.59-.24-.37a9.86 9.86 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.86-9.95 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          Cotizar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© 2026 Solmara. Todos los derechos reservados.</p>
+      <button type="button" class="footer-link" data-ir="cookies">Política de cookies</button>
+    </div>
+  </footer>
+
+  <!-- AVISO DE COOKIES -->
+  <aside id="cookies-banner" class="cookies-banner" aria-label="Aviso de cookies">
+    <p>Usamos almacenamiento básico para recordar tu preferencia en este sitio. Consulta nuestra <button type="button" class="footer-link" data-ir="cookies">Política de cookies</button>.</p>
+    <div class="cookies-acciones">
+      <button id="btn-cookies-aceptar" class="btn" type="button">Aceptar</button>
+      <button id="btn-cookies-rechazar" class="btn btn-secundario" type="button">Rechazar</button>
+    </div>
+  </aside>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a id="wa-float" class="wa-float" href="https://wa.me/528331808931?text=Hola%20Solmara%2C%20me%20interesa%20recibir%20informaci%C3%B3n%20sobre%20paneles%20solares%20en%20Tampico." target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp con Solmara">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.9 11.9 0 0 0 5.86 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.41zM12.07 21.85h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.68.96.98-3.59-.24-.37a9.86 9.86 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.86-9.95 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMERO = "528331808931";
+      const COOKIE_KEY = "solmara_cookies_preferencia";
+
+      const portada = document.getElementById("portada");
+      const btnEntrar = document.getElementById("btn-entrar");
+      const menuToggle = document.getElementById("menu-toggle");
+      const navPrincipal = document.getElementById("nav-principal");
+      const navBotones = document.querySelectorAll(".nav-btn");
+      const vistas = document.querySelectorAll(".vista");
+      const cookiesBanner = document.getElementById("cookies-banner");
+      const btnAceptar = document.getElementById("btn-cookies-aceptar");
+      const btnRechazar = document.getElementById("btn-cookies-rechazar");
+      const waFloat = document.getElementById("wa-float");
+
+      // Datos detallados de proyectos
+      const PROYECTOS = {
+        "casa-lomas": {
+          tipo: "Casa",
+          nombre: "Casa Lomas del Chairel",
+          img: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=1000&q=80",
+          descripcion: "Residencia familiar con tres equipos de aire acondicionado y consumo elevado durante verano. Se instaló un sistema discreto de perfil bajo en azotea de concreto, con canalización oculta y monitoreo desde el celular para seguir la producción diaria.",
+          capacidad: "8 paneles (4.4 kWp)",
+          ubicacion: "Tampico, Tamaulipas",
+          ahorro: "Hasta 88% anual"
+        },
+        "panaderia-faro": {
+          tipo: "Negocio",
+          nombre: "Panadería El Faro",
+          img: "https://images.unsplash.com/photo-1566093097221-ac2335b09e70?auto=format&fit=crop&w=1000&q=80",
+          descripcion: "Comercio con operación continua de refrigeradores, vitrinas frías y hornos eléctricos. Se diseñó una estructura inclinada en azotea plana orientada al sur para maximizar la generación en las horas pico de trabajo.",
+          capacidad: "16 paneles (8.8 kWp)",
+          ubicacion: "Tampico, Tamaulipas",
+          ahorro: "Hasta 82% anual"
+        },
+        "bodega-puerto": {
+          tipo: "Industria",
+          nombre: "Bodega Puerto Industrial",
+          img: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1000&q=80",
+          descripcion: "Nave logística en el corredor industrial con alta demanda diurna por iluminación, climatización de oficinas y equipo de carga. Incluye ingeniería estructural certificada, protección contra viento costero y monitoreo por sección.",
+          capacidad: "64 paneles (35.2 kWp)",
+          ubicacion: "Altamira, Tamaulipas",
+          ahorro: "Hasta 78% anual"
+        },
+        "residencia-miramar": {
+          tipo: "Casa",
+          nombre: "Residencia Miramar",
+          img: "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1000&q=80",
+          descripcion: "Vivienda cercana a la costa diseñada con herrajes de aluminio anodizado y tornillería de acero inoxidable resistentes al salitre. El uso de microinversores permite un rendimiento óptimo incluso con sombras parciales.",
+          capacidad: "10 paneles (5.5 kWp)",
+          ubicacion: "Ciudad Madero, Tamaulipas",
+          ahorro: "Hasta 90% anual"
+        },
+        "clinica-san-luis": {
+          tipo: "Negocio",
+          nombre: "Clínica San Luis",
+          img: "https://images.unsplash.com/photo-1509390144018-eeaf65052242?auto=format&fit=crop&w=1000&q=80",
+          descripcion: "Consultorios y área de diagnóstico con requerimientos eléctricos estables. La instalación se completó durante un fin de semana para no interrumpir citas ni el funcionamiento de equipos médicos.",
+          capacidad: "24 paneles (13.2 kWp)",
+          ubicacion: "Tampico, Tamaulipas",
+          ahorro: "Hasta 80% anual"
+        },
+        "taller-hidraulico": {
+          tipo: "Industria",
+          nombre: "Taller Hidráulico del Golfo",
+          img: "https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=1000&q=80",
+          descripcion: "Cobertura fotovoltaica sobre techo de lámina con rieles de alta sujeción y sellado hermético. Permite operar compresores, tornos y maquinaria pesada reduciendo considerablemente el gasto fijo de electricidad.",
+          capacidad: "42 paneles (23.1 kWp)",
+          ubicacion: "Altamira, Tamaulipas",
+          ahorro: "Hasta 76% anual"
+        }
+      };
+
+      // Respaldo SVG automático en la nueva paleta Cream / Brown / Baby Blue
+      function crearRespaldoSVG(titulo) {
+        const texto = String(titulo || "Solmara · Energía Solar")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+            <rect width="800" height="500" fill="#F7F3EC"/>
+            <path d="M330 220a70 70 0 0 1 140 0" fill="#A9CBE0" fill-opacity="0.35" stroke="#A9CBE0" stroke-width="5"/>
+            <line x1="170" y1="220" x2="630" y2="220" stroke="#4A3728" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="220,255 580,255 625,385 175,385" fill="none" stroke="#4A3728" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="340" y1="255" x2="320" y2="385" stroke="#4A3728" stroke-width="3"/>
+            <line x1="460" y1="255" x2="480" y2="385" stroke="#4A3728" stroke-width="3"/>
+            <line x1="197" y1="320" x2="603" y2="320" stroke="#4A3728" stroke-width="3"/>
+            <text x="400" y="446" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="2" fill="#4A3728">${texto}</text>
+          </svg>
+        `.trim();
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      function aplicarRespaldo(img) {
+        img.addEventListener("error", function () {
+          if (img.dataset.fallbackApplied === "true") return;
+          img.dataset.fallbackApplied = "true";
+          img.src = crearRespaldoSVG(img.dataset.fallback || img.alt);
+        });
+      }
+
+      document.querySelectorAll("img").forEach(aplicarRespaldo);
+
+      // Menú hamburguesa
+      function cerrarMenu() {
+        navPrincipal.classList.remove("abierto");
+        menuToggle.classList.remove("abierto");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      menuToggle.addEventListener("click", function () {
+        const abierto = navPrincipal.classList.toggle("abierto");
+        menuToggle.classList.toggle("abierto", abierto);
+        menuToggle.setAttribute("aria-expanded", String(abierto));
+      });
+
+      // Cambiar de vista
+      function mostrarVista(idVista) {
+        const objetivo = document.getElementById("vista-" + idVista);
+        if (!objetivo) return;
+
+        vistas.forEach(function (v) {
+          v.classList.remove("activa", "visible");
+        });
+
+        objetivo.classList.add("activa");
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            objetivo.classList.add("visible");
+          });
+        });
+
+        navBotones.forEach(function (btn) {
+          btn.classList.toggle("activo", btn.dataset.vista === idVista);
+        });
+
+        if (idVista === "blog") {
+          cerrarArticulo();
+        }
+
+        cerrarMenu();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      navBotones.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          mostrarVista(btn.dataset.vista);
+        });
+      });
+
+      document.querySelectorAll("[data-ir]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          mostrarVista(el.dataset.ir);
+        });
+      });
+
+      // Modal de proyectos
+      const modal = document.getElementById("proyecto-modal");
+      const modalCerrar = document.getElementById("modal-cerrar");
+      const modalImg = document.getElementById("modal-img");
+      const modalTipo = document.getElementById("modal-tipo");
+      const modalTitulo = document.getElementById("modal-titulo");
+      const modalDescripcion = document.getElementById("modal-descripcion");
+      const modalCapacidad = document.getElementById("modal-capacidad");
+      const modalUbicacion = document.getElementById("modal-ubicacion");
+      const modalAhorro = document.getElementById("modal-ahorro");
+      const modalWa = document.getElementById("modal-wa");
+
+      function abrirModalProyecto(id) {
+        const data = PROYECTOS[id];
+        if (!data) return;
+
+        modalImg.dataset.fallbackApplied = "false";
+        modalImg.dataset.fallback = data.nombre;
+        modalImg.alt = data.nombre;
+        modalImg.src = data.img;
+        modalTipo.textContent = data.tipo;
+        modalTitulo.textContent = data.nombre;
+        modalDescripcion.textContent = data.descripcion;
+        modalCapacidad.textContent = data.capacidad;
+        modalUbicacion.textContent = data.ubicacion;
+        modalAhorro.textContent = data.ahorro;
+
+        const mensaje = "Hola Solmara, me interesa cotizar un proyecto similar a " + data.nombre + ".";
+        modalWa.href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensaje);
+
+        modal.classList.add("abierto");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function cerrarModalProyecto() {
+        modal.classList.remove("abierto");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-proyecto]").forEach(function (card) {
+        card.addEventListener("click", function () {
+          abrirModalProyecto(card.dataset.proyecto);
+        });
+      });
+
+      modalCerrar.addEventListener("click", cerrarModalProyecto);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) cerrarModalProyecto();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("abierto")) {
+          cerrarModalProyecto();
+        }
+      });
+
+      // Preferencia de cookies
+      function leerCookiePref() {
+        try {
+          return localStorage.getItem(COOKIE_KEY);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function guardarCookiePref(valor) {
+        try {
+          localStorage.setItem(COOKIE_KEY, valor);
+        } catch (err) {
+          // Si localStorage no está disponible, solo se cierra el aviso
+        }
+        cookiesBanner.classList.remove("visible");
+      }
+
+      btnAceptar.addEventListener("click", function () {
+        guardarCookiePref("aceptadas");
+      });
+
+      btnRechazar.addEventListener("click", function () {
+        guardarCookiePref("rechazadas");
+      });
+
+      // Botón Entrar: animación de scroll hacia arriba + desvanecimiento
+      btnEntrar.addEventListener("click", function () {
+        portada.classList.add("oculta");
+        document.body.classList.remove("bloqueado");
+        waFloat.classList.add("visible");
+
+        setTimeout(function () {
+          mostrarVista("que-hacemos");
+          if (!leerCookiePref()) {
+            cookiesBanner.classList.add("visible");
+          }
+        }, 120);
+      });
+
+      // Blog: abrir y regresar de artículos
+      const blogLista = document.getElementById("blog-lista");
+      const articulos = document.querySelectorAll(".articulo-detalle");
+
+      function cerrarArticulo() {
+        articulos.forEach(function (a) {
+          a.classList.remove("abierto");
+        });
+        blogLista.style.display = "block";
+      }
+
+      document.querySelectorAll("[data-articulo]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const art = document.getElementById(btn.dataset.articulo);
+          if (!art) return;
+          blogLista.style.display = "none";
+          articulos.forEach(function (a) {
+            a.classList.remove("abierto");
+          });
+          art.classList.add("abierto");
+          window.scrollTo({ top: 0, behavior: "auto" });
+        });
+      });
+
+      document.querySelectorAll(".btn-volver-blog").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          cerrarArticulo();
+          window.scrollTo({ top: 0, behavior: "auto" });
+        });
+      });
+
+      // Formulario Cotiza -> WhatsApp
+      const formCotiza = document.getElementById("form-cotiza");
+      const inputNombre = document.getElementById("nombre");
+      const inputNecesidad = document.getElementById("necesidad");
+      const avisoForm = document.getElementById("aviso-form");
+
+      formCotiza.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nombre = inputNombre.value.trim();
+        const necesidad = inputNecesidad.value.trim();
+
+        if (!nombre || !necesidad) {
+          avisoForm.textContent = !nombre && !necesidad
+            ? "Por favor escribe tu nombre y qué necesitas antes de continuar."
+            : !nombre
+              ? "Por favor escribe tu nombre."
+              : "Por favor dinos qué necesitas para preparar tu mensaje.";
+          avisoForm.classList.add("visible");
+          (!nombre ? inputNombre : inputNecesidad).focus();
+          return;
+        }
+
+        avisoForm.classList.remove("visible");
+        const mensaje = "Hola Solmara, soy " + nombre + ". Necesito: " + necesidad;
+        const url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensaje);
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
+</body>
+</html>
